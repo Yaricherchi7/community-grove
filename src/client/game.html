@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" type="text/css" href="game.css" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="full-screen" content="yes" />
+    <meta name="x5-fullscreen" content="true" />
+    <meta name="360-fullscreen" content="true" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Community Grove</title>
+  </head>
+  <body>
+    <canvas id="bg"></canvas>
+    <main class="hud">
+      <section class="panel panel-primary" id="water-panel" aria-live="polite">
+        <button
+          class="panel-header water-header"
+          id="toggle-water-panel"
+          type="button"
+          aria-expanded="true"
+        >
+          <span>
+            <span class="eyebrow" id="welcome-label">Community Grove</span>
+            <span class="title" id="title">The grove is waking up</span>
+          </span>
+          <span class="collapse-indicator" id="water-collapse-indicator">-</span>
+        </button>
+        <div class="panel-body" id="water-panel-body">
+          <p class="status" id="status-text">Loading the shared canopy...</p>
+          <button class="water-button" id="water-button" type="button" disabled>
+            Loading...
+          </button>
+        </div>
+      </section>
+
+      <section class="panel stats" aria-label="Grove stats">
+        <div>
+          <span class="stat-value" id="tree-count">0</span>
+          <span class="stat-label">Trees</span>
+        </div>
+        <div>
+          <span class="stat-value" id="water-count">0</span>
+          <span class="stat-label">Waterings</span>
+        </div>
+        <div>
+          <span class="stat-value stat-owner" id="top-owner">-</span>
+          <span class="stat-label">Tallest</span>
+        </div>
+      </section>
+
+      <section
+        class="panel watering-reminder"
+        id="watering-reminder"
+        aria-live="polite"
+        hidden
+      >
+        <span class="eyebrow">Your tree</span>
+        <span class="watering-reminder-title" id="watering-reminder-title">
+          Next watering
+        </span>
+        <button
+          class="watering-reminder-button"
+          id="watering-reminder-button"
+          type="button"
+          disabled
+        >
+          Ready soon
+        </button>
+      </section>
+
+      <button
+        class="hud-menu-toggle"
+        id="hud-menu-toggle"
+        type="button"
+        aria-controls="hud-drawer"
+        aria-expanded="false"
+        aria-label="Open Grove hub"
+      >
+        <span class="hud-menu-title">Grove</span>
+        <span class="hud-menu-meta">Ranks + Rain</span>
+      </button>
+
+      <button
+        class="hud-boost-toggle"
+        id="hud-boost-toggle"
+        type="button"
+        aria-controls="hud-drawer"
+        aria-label="Open boosts"
+      >
+        <span class="hud-boost-title">Boost</span>
+        <span class="hud-boost-meta">Grow faster</span>
+      </button>
+
+      <button
+        class="hud-flex-toggle"
+        id="hud-flex-toggle"
+        type="button"
+        aria-label="Copy your flex card image"
+        hidden
+      >
+        <span class="hud-flex-title">Flex</span>
+        <span class="hud-flex-meta">Copy image</span>
+      </button>
+
+      <div class="hud-drawer" id="hud-drawer">
+        <div class="hud-drawer-header">
+          <span>
+            <span class="eyebrow">Grove hub</span>
+            <span class="drawer-title">Community</span>
+          </span>
+          <button
+            class="icon-button"
+            id="hud-drawer-close"
+            type="button"
+            aria-label="Close Grove hub"
+          >
+            x
+          </button>
+        </div>
+
+        <section class="panel tree-picker" id="tree-picker" aria-label="Choose tree">
+          <div class="tree-picker-header">
+            <span>
+              <span class="eyebrow">Choose your tree</span>
+              <span class="picker-title">Plant style</span>
+              <span class="picker-selected" id="tree-picker-selected">Oak selected</span>
+            </span>
+          </div>
+          <div class="tree-options" id="tree-options"></div>
+        </section>
+
+        <section class="panel aura-shop" id="aura-shop" aria-label="Tree auras">
+          <div class="aura-shop-header">
+            <span>
+              <span class="eyebrow">Cosmetics</span>
+              <span class="aura-shop-title">Tree auras</span>
+              <span class="aura-shop-selected" id="aura-shop-selected">No Aura equipped</span>
+            </span>
+          </div>
+          <div class="aura-options" id="aura-options"></div>
+        </section>
+
+        <section class="panel flex-panel" id="flex-panel" aria-label="Flex your tree">
+          <div class="flex-header">
+            <span>
+              <span class="eyebrow">Flex card</span>
+              <span class="flex-title">Show your tree</span>
+            </span>
+            <button class="flex-copy-button" id="copy-flex-card" type="button">
+              Copy image
+            </button>
+          </div>
+          <div class="flex-card-preview">
+            <span class="flex-card-owner" id="flex-card-owner">Plant first</span>
+            <span class="flex-card-title" id="flex-card-title">No tree yet</span>
+            <span class="flex-card-kind" id="flex-card-kind">Community Grove</span>
+            <div class="flex-card-stats">
+              <span>
+                <strong id="flex-card-growth">-</strong>
+                <small>growth</small>
+              </span>
+              <span>
+                <strong id="flex-card-streak">-</strong>
+                <small>streak</small>
+              </span>
+              <span>
+                <strong id="flex-card-rank">-</strong>
+                <small>rank</small>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel leaderboard-panel" aria-label="Tree leaderboards">
+          <div class="leaderboard-header">
+            <span class="eyebrow">Competition</span>
+            <h2 class="leaderboard-title">Top trees</h2>
+          </div>
+          <div class="leaderboard-tabs" role="tablist" aria-label="Leaderboard category">
+            <button
+              class="leaderboard-tab active"
+              id="leaderboard-tab-tallest"
+              type="button"
+            >
+              Tallest
+            </button>
+            <button class="leaderboard-tab" id="leaderboard-tab-weekly" type="button">
+              Weekly
+            </button>
+            <button class="leaderboard-tab" id="leaderboard-tab-streak" type="button">
+              Streak
+            </button>
+          </div>
+          <ol class="leaderboard-list" id="leaderboard-list"></ol>
+        </section>
+
+        <section class="panel mission-panel" aria-label="Community missions">
+          <div class="mission-header">
+            <span>
+              <span class="eyebrow">Community missions</span>
+              <span class="mission-title">Summon the rain</span>
+            </span>
+            <span class="rain-status" id="rain-status">No rain</span>
+          </div>
+          <div class="mission-list" id="mission-list"></div>
+        </section>
+
+        <section class="panel boost-panel" id="boost-panel" aria-label="Grove boosts">
+          <div class="boost-header">
+            <span class="eyebrow">Boosts</span>
+            <h2 class="boost-title">Grow faster</h2>
+          </div>
+          <div class="boost-list">
+            <button
+              class="boost-card"
+              id="buy-water-boost"
+              type="button"
+            >
+              <span class="boost-name">5x Water Boost</span>
+              <span class="boost-copy">Instantly waters your tree 5 times.</span>
+              <span class="boost-price">250 Gold</span>
+            </button>
+            <button
+              class="boost-card"
+              id="buy-fast-watering"
+              type="button"
+            >
+              <span class="boost-name">Fast Watering</span>
+              <span class="boost-copy">Water every 2 hours for 3 days.</span>
+              <span class="boost-price">500 Gold</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel selected-panel" id="selected-panel" aria-live="polite">
+        <div class="selected-header">
+          <p class="eyebrow">Selected tree</p>
+          <button class="icon-button" id="close-selected" type="button" aria-label="Close">
+            x
+          </button>
+        </div>
+        <h2 class="selected-owner" id="selected-owner">Tap a tree</h2>
+        <p class="selected-tree-title" id="selected-title">Seedling</p>
+        <p class="selected-kind" id="selected-kind">Tree type</p>
+        <div class="selected-grid">
+          <div>
+            <span id="selected-waterings">-</span>
+            <small>waterings</small>
+          </div>
+          <div>
+            <span id="selected-posts">-</span>
+            <small>community posts</small>
+          </div>
+          <div>
+            <span id="selected-comments">-</span>
+            <small>community comments</small>
+          </div>
+          <div>
+            <span id="selected-karma">-</span>
+            <small>community karma</small>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="movement-help">WASD / drag to look up + around / tap trees</div>
+    <button
+      class="tree-water-action"
+      id="tree-water-action"
+      type="button"
+      aria-label="Water your tree"
+      hidden
+    >
+      <span>Water</span>
+    </button>
+    <div class="zoom-controls" aria-label="Camera zoom">
+      <button class="zoom-button" id="zoom-out" type="button" aria-label="Zoom out">
+        -
+      </button>
+      <span class="zoom-label" id="zoom-label">1x</span>
+      <button class="zoom-button" id="zoom-in" type="button" aria-label="Zoom in">
+        +
+      </button>
+    </div>
+    <div class="joystick" id="joystick" aria-hidden="true">
+      <div class="joystick-knob" id="joystick-knob"></div>
+    </div>
+    <script type="module" src="game.ts" defer></script>
+  </body>
+</html>

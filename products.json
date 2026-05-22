@@ -1,0 +1,82 @@
+{
+  "$schema": "https://developers.reddit.com/schema/products.json",
+  "products": [
+    {
+      "sku": "premium_golden_tree",
+      "displayName": "Golden Tree",
+      "description": "Unlocks the luminous premium tree for Community Grove.",
+      "price": 250,
+      "accountingType": "DURABLE",
+      "metadata": {
+        "kind": "tree",
+        "tree": "premium-golden"
+      }
+    },
+    {
+      "sku": "premium_snowy_christmas_tree",
+      "displayName": "Snowy Christmas Tree",
+      "description": "Unlocks the festive snowy premium tree for Community Grove.",
+      "price": 500,
+      "accountingType": "DURABLE",
+      "metadata": {
+        "kind": "tree",
+        "tree": "premium-snow"
+      }
+    },
+    {
+      "sku": "water_boost_5x",
+      "displayName": "5x Water Boost",
+      "description": "Instantly waters your Community Grove tree 5 times.",
+      "price": 250,
+      "accountingType": "CONSUMABLE",
+      "metadata": {
+        "kind": "boost",
+        "boost": "water-5x"
+      }
+    },
+    {
+      "sku": "fast_watering_3d",
+      "displayName": "Fast Watering",
+      "description": "Water your Community Grove tree every 2 hours for 3 days.",
+      "price": 500,
+      "accountingType": "CONSUMABLE",
+      "metadata": {
+        "kind": "boost",
+        "boost": "fast-water"
+      }
+    },
+    {
+      "sku": "aura_fireflies",
+      "displayName": "Firefly Aura",
+      "description": "Unlocks a warm firefly aura cosmetic for your Community Grove tree.",
+      "price": 250,
+      "accountingType": "DURABLE",
+      "metadata": {
+        "kind": "cosmetic",
+        "cosmetic": "fireflies"
+      }
+    },
+    {
+      "sku": "aura_petal_glow",
+      "displayName": "Petal Glow",
+      "description": "Unlocks a soft petal glow cosmetic for your Community Grove tree.",
+      "price": 500,
+      "accountingType": "DURABLE",
+      "metadata": {
+        "kind": "cosmetic",
+        "cosmetic": "petal-glow"
+      }
+    },
+    {
+      "sku": "aura_moonlight",
+      "displayName": "Moonlight Ring",
+      "description": "Unlocks a silver moonlight aura cosmetic for your Community Grove tree.",
+      "price": 1000,
+      "accountingType": "DURABLE",
+      "metadata": {
+        "kind": "cosmetic",
+        "cosmetic": "moonlight"
+      }
+    }
+  ]
+}

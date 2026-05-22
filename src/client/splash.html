@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" type="text/css" href="splash.css" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
+    />
+    <title>Community Grove</title>
+  </head>
+  <body class="app">
+    <div class="grove-scene" aria-hidden="true">
+      <span class="meadow meadow-back"></span>
+      <span class="meadow meadow-front"></span>
+      <span class="grove-path"></span>
+      <span class="tree tree-oak tree-hero"></span>
+      <span class="tree tree-pine tree-left"></span>
+      <span class="tree tree-blossom tree-right"></span>
+      <span class="tree tree-oak tree-far-left"></span>
+      <span class="tree tree-golden tree-far-right"></span>
+      <span class="player-marker"></span>
+      <div class="scene-hud">
+        <span class="scene-hud-eyebrow">Shared forest</span>
+        <strong>Plant. Water. Climb.</strong>
+        <small>Community missions can call the rain.</small>
+      </div>
+    </div>
+    <main class="launch-panel">
+      <p class="eyebrow">Community Grove</p>
+      <h1 class="title" id="title">Plant your tree. Grow the grove.</h1>
+      <p class="description">
+        Water your tree, grow with community activity, and watch your subreddit
+        turn into a living forest.
+      </p>
+      <button class="start-button" id="start-button" type="button">
+        Plant my tree
+      </button>
+    </main>
+    <script type="module" src="splash.ts" defer></script>
+  </body>
+</html>
